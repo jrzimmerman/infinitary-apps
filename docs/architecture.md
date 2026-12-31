@@ -1481,7 +1481,10 @@ Every class reaches the seat through the one admission ladder, the same for a Pi
 
 ## 17. The core/host split (daemon study D0 + D1, 2026-09-01)
 
-**The app ships in one process; D2 (a shipped `fm3000d` daemon) and launchd remain unbuilt.**
+**D2 (a shipped `fm3000d` daemon) remains unbuilt;
+opening the window normally starts the core as a windowless `<app> run` through the account's service manager,
+launchd on a Mac (`docs/run.md`,
+"The window starts it").**
 The core has one adapter for its clients, the connection (`docs/connection.md`): paired devices reach it over the network, and the app's own window on the same computer through its local door (`docs/view.md`, "The window on the first mate's own computer").
 A command's first mate has no window, and the Electron host's channels stay in the main process.
 An app that controls the first mate on another Mac starts no core: its main process answers the window from that Mac over the connection (`src/main/shell.ts`, `docs/view.md`).
